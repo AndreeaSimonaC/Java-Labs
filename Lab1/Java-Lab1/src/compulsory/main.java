@@ -2,6 +2,8 @@
  * @author Ciobanu Andreea Simona
  */
 public static void main(String[] args) {
+
+//Compulsory
     System.out.println("Hello World!");
 
     String[] languages = {"C", "C++", "C#", "Python", "Go", "Rust", "JavaScript", "PHP", "Swift", "Java" };
@@ -9,7 +11,7 @@ public static void main(String[] args) {
     int n = (int) (Math.random() * 1_000_000);
     System.out.println(n);
     //multiply n by 3;
-    int result;
+    int result = 0;
     result = n * 3;
     //add the binary number 10101 to the result;
     result = result + 0b10101;

@@ -20,7 +20,7 @@ public class Main {
 
         Person p1 = new Person("Ana", 1, "Iasi", "01-01-2000");
         Programmer p2 = new Programmer("Mihai", 2, "Cluj", "12-03-1998", "Java");
-        Designer p3 = new Designer("Maria", 3, "Bucuresti", "05-07-1999", "Photoshop");
+        Designer p3 = new Designer("Maria", 3, "Bucharest", "05-07-1999", "Photoshop");
 
         Company c1 = new Company("Google", 10, "USA");
         Company c2 = new Company("Adobe", 20, "USA");

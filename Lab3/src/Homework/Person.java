@@ -73,7 +73,7 @@ public class Person implements Profile, Comparable<Person> {
 
     /**
      * Updates the dod
-     * @param birthDate new birth date
+     * @param birthDate new birthdate
      */
     public void setBirthDate(String birthDate) {
         this.birthDate = birthDate;

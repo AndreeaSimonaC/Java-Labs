@@ -97,7 +97,7 @@ public class Company implements Profile, Comparable<Company> {
     public String toString() {
         return "Company{" +
                 "name='" + name + '\'' +
-                ", headquarterCountr='" + headquarterCountry + '\'' +
+                ", headquarterCountry='" + headquarterCountry + '\'' +
                 ", id=" + id +
                 '}';
     }

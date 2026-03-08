@@ -15,13 +15,13 @@ import java.util.List;
  */
 public class Network {
     /**
-     * List contining all the profiles in the network
+     * List containing all the profiles in the network
      * it can store objects of: Person, Programmer, Designer, Company
      */
     private List<Profile> profiles = new ArrayList<>();
 
     /**
-     * Construtor: initializes the list of profiles
+     * Constructor: initializes the list of profiles
      */
     public Network() {
         this.profiles = new ArrayList<>();
@@ -45,7 +45,7 @@ public class Network {
     }
 
     /**
-     * Adds a orifuke ti tge network
+     * Adds a profile to the network
      * @param profile: the profile to be added
      */
     public void addProfile(Profile profile) {
@@ -60,7 +60,7 @@ public class Network {
      * Companies don't have relationships,
      * but they can appear in other Person's relationship maps
      * @param profile the profile of whom we calculate the importance
-     * @return number of relatioinships connected to the profile
+     * @return number of relationships connected to the profile
      */
     public int computeImportance(Profile profile) {
 

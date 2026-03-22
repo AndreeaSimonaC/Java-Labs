@@ -1,0 +1,20 @@
+Catalog of resources
+    - books
+    - articles
+
+   Resources represented by files in local file system or web addresses
+   Properties: id, title, location, authors, year, description
+
+   Ex:
+   {"id":"Knuth67", "title":"The Art of Computer Programming", "location":"d:/books/programming/tacp.ps", "year":"1967", "author":"Donald E. Knuth"};
+   {"id":"jvm25", "title":"The Java Virtual Machine Specification", "location":"https://docs.oracle.com/javase/specs/jvms/se25/html/index.html", "year":"2025", "author":"Tim Lindholm & others"};
+   {"id":"java25", "title":"The Java Language Specification", "location":"https://docs.oracle.com/javase/specs/jls/se25/jls25.pdf", "year":"2025", "author":"James Gosling & others"};
+
+Compulsory: object-oriented model, class for operations of resources
+- create an object that represents the repository
+- add resources into repository
+- open a resource using the Desktop class
+
+What we need:
+Classes: Item, Book, Article, Catalog
+CatalogUtils, CatalogExceptions

@@ -8,7 +8,7 @@ import java.util.List;
 
 /**
  * Service layer for Movie operations.
- * Handles business logic and delegates database operations to DAO classes.
+ * Handles business logic and gives database operations to DAO classes.
  * link between controller and dao
  */
 @Service

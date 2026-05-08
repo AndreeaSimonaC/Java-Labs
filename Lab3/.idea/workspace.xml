@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="aad1164b-81fe-4717-b336-0fd6850d95a3" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../Java-Lab2/src/Homework/Location.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Java-Lab2/src/Homework/Location.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Java-Lab2/src/Homework/Problem.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Java-Lab2/src/Homework/Problem.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Advanced/Graph.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Advanced/GraphAlgorithms.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Advanced/NetworkAnalyzer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Advanced/NetworkAnalyzerTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Compulsory/Company.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Compulsory/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Compulsory/Person.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Compulsory/Profile.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Homework/Company.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Homework/Designer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Homework/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Homework/Network.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Homework/Person.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Homework/Profile.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Homework/Programmer.java" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;AndreeaSimonaC&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/AndreeaSimonaC/Java-Labs.git&quot;,
+    &quot;accountId&quot;: &quot;93541569-058b-4a70-a712-14ddc5421a1b&quot;
+  }
+}</component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5
+}</component>
+  <component name="ProjectId" id="3AOGBPZB7JH96wcFmkFHj9hBSbj" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;TestNG.NetworkAnalyzerTest.executor&quot;: &quot;Run&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Java-Lab/Lab3/src/Homework&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;D:/Java-Lab/Lab3/lab3/src/Main.java&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Java-Lab\Lab3\src\Homework" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.30387.90" />
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.30387.90" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="aad1164b-81fe-4717-b336-0fd6850d95a3" name="Changes" comment="" />
+      <created>1772456069658</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1772456069658</updated>
+      <workItem from="1772456070891" duration="2093000" />
+      <workItem from="1772464278964" duration="3030000" />
+      <workItem from="1772467398928" duration="3491000" />
+      <workItem from="1772867435627" duration="7162000" />
+      <workItem from="1772969756342" duration="1700000" />
+      <workItem from="1773035749342" duration="2031000" />
+      <workItem from="1773057230671" duration="1819000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

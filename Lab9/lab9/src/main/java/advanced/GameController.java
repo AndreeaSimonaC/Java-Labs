@@ -4,7 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.SwingUtilities;
-
+//clasa care controleaza logica jocului, gestioneaza starea maze-ului, pozitia iepurelui si a robotilor,
+// gestioneaza finalul jocului, si comunica cu DrawingPanel pentru a actualiza GUI-ul
 public class GameController {
 
     private final Maze maze;

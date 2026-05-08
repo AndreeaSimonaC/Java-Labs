@@ -3,7 +3,8 @@ package advanced;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-
+//diferenta fata de homework: am eliminat serializable pt ca nu avem save/load maze state in aceasta versiune, 
+// doar generare si reset
 public class Bunny implements Runnable {
 
     private final Maze maze;

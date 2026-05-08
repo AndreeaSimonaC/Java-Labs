@@ -1,7 +1,9 @@
 package homework;
 
 import javax.swing.*;
-
+//panoul de control pentru joc, 
+// contine butoane pentru start si exit, 
+// trimite comenzi catre GameController pentru a porni jocul sau a iesi din aplicatie
 public class ControlPanel extends JPanel {
 
     public ControlPanel(GameController controller) {

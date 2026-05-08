@@ -2,6 +2,11 @@ package homework;
 
 import javax.swing.*;
 import java.awt.*;
+//clasa principala care initializeaza interfata grafica,
+// contine un DrawingPanel pentru a desena maze-ul,
+// un GameController pentru a gestiona logica jocului,
+// un ConfigPanel pentru a seta dimensiunea maze-ului,
+// si un ControlPanel pentru a controla startul si oprirea jocului
 
 public class MainFrame extends JFrame {
 

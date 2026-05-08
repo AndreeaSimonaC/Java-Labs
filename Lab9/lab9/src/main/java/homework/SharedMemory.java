@@ -1,4 +1,6 @@
 package homework;
+//clasa pentru a stoca informatii despre pozitia iepurelui, folosita pentru a impartasi informatii intre thread-uri
+// robotii pot folosi aceasta clasa pentru a afla pozitia iepurelui daca il vad, si pentru a se orienta in maze
 
 public class SharedMemory {
 

@@ -31,10 +31,14 @@ public class MazeCell implements Serializable {
         occupied = false;
         occupant = ".";
     }
-
+    //metoda pentru a verifica daca celula este ocupata, cine o ocupa, si daca e ocupata de iepure
     public synchronized boolean isOccupied() { return occupied; }
+    //metoda pentru a afla cine ocupa celula, daca e ocupata
     public synchronized String getOccupant() { return occupant; }
+    //metoda pentru a verifica daca celula e ocupata de iepure, folosita pentru a determina daca robotul a prins iepurele
     public synchronized boolean hasBunny() { return occupant.equals("B");}
     @Override
+    //metoda toString pentru a afisa celula in consola, folosita pentru debugging
+    //  si pentru a afisa starea maze-ului in manager thread la intervale regulate
     public synchronized String toString() { return occupant; }
 }

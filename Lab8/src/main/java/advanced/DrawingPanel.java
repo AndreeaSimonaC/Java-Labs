@@ -4,7 +4,10 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.*;
 import java.util.List;
-//changed
+//diferente fata de versiunea homework:
+//1. am adaugat un slider pt controlul vitezei animatiei de generare a maze-ului
+//2. am inlocuit butonul de generare random cu unul care genereaza maze folosind algoritmul DFS, animat
+
 public class DrawingPanel extends JPanel {
 
     private Maze maze;
@@ -33,7 +36,14 @@ public class DrawingPanel extends JPanel {
             }
         repaint();
     }
-
+    //dfs: folosim un stack pentru a vizita celulele, incepand de la (0,0).
+    //la fiecare pas, verificam vecinii nevizitati, alegem unul random,
+    //indepartam peretele dintre celula curenta si cea aleasa, marcam celula aleasa ca vizitata si o adaugam in stack.
+    //daca nu avem vecini nevizitati, facem backtrack (pop din stack) si continuam pana epuizam stack-ul.
+    //repaint in fiecare iteratie pentru a vedea animatia generarii maze-ului, iar delay-ul este controlat de slider pentru a ajusta viteza animatiei.
+    //animatia se face intr-un thread separat pentru a nu bloca interfata, 
+    //iar repaint se face folosind SwingUtilities.invokeLater pentru a asigura ca actualizarea grafica 
+    //se face in thread-ul de event dispatching al Swing-ului.
     public void generateDFSAnimated() {
         if (maze == null || generating) return;
 

@@ -2,7 +2,7 @@ package advanced;
 
 import javax.swing.*;
 import java.awt.*;
-//same
+//same cu homework, dar cu animatie pt generare maze folosind DFS si slider pt controlul vitezei animatiei
 public class MainFrame extends JFrame {
 
     private final DrawingPanel canvas = new DrawingPanel();

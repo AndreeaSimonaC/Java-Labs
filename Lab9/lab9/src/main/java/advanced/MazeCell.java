@@ -1,7 +1,7 @@
 package advanced;
 
 import java.io.Serializable;
-
+//la fel
 public class MazeCell implements Serializable {
 
     public int row;

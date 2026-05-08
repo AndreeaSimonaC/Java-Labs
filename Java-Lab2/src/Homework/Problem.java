@@ -83,7 +83,8 @@ public class Problem {
     }
 
     /**
-     * Determines if someone can move from source location to destination location
+     * Determines if someone can move from
+     * source location to destination location
      * using the roads that exist
      * algorithm used: bfs
      * @param source starting location
@@ -99,14 +100,20 @@ public class Problem {
         int nextAvailablePosition = 0;
 
         locationsToVisit[nextAvailablePosition++] = source;
+        //while currentpos < next available,
+
         while (currentPosition < nextAvailablePosition) {
             Location currentLocation = locationsToVisit[currentPosition++];
+            //check if we reached destination
             if (currentLocation.equals(destination)) return true;
+            //if node not visited, visit and then check the roads
             int index = getLocationIndex(currentLocation);
             if (index != -1) visited[index] = true;
 
             for (int i = 0; i < roadNumber; i++) {
+                //if current road = current location
                 if (roads[i].getSource().equals(currentLocation)) {
+                    //nextlocation is road of current location calling get Dest
                     Location nextLocation = roads[i].getDestination();
                     int nextIndex = getLocationIndex(nextLocation);
                     if (nextIndex != -1 && !visited[nextIndex]) {

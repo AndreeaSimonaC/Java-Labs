@@ -5,6 +5,9 @@ import java.awt.*;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+//clasa pentru desenarea maze-ului, pozitia iepurelui si a robotilor, peretii, iesirea,
+//asculta click-uri pentru editarea peretilor, contine metode pentru resetare si randomizare maze, export ca imagine
+//pentru a evita probleme de concurenta, toate metodele care modifica starea maze-ului sunt sincronizate
 
 public class DrawingPanel extends JPanel {
 

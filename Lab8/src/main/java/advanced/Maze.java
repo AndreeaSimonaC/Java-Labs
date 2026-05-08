@@ -1,7 +1,7 @@
 package advanced;
 
 import java.io.Serializable;
-//same
+//same cu homework, dar fara serializable pt ca nu avem save/load maze state in aceasta versiune, doar generare si reset
 public class Maze implements Serializable {
     public int rows, cols;
     public MazeCell[][] grid;

@@ -2,7 +2,7 @@ package homework;
 
 import javax.swing.*;
 import java.awt.*;
-//main frame of the app
+//main frame of the app, contine toate panourile, gestioneaza layout-ul, inchidere, centrare
 public class MainFrame extends JFrame {
     //Drawingpanel-where the maze is drawn
     private final DrawingPanel canvas = new DrawingPanel();

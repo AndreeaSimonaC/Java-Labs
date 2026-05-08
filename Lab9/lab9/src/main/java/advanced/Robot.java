@@ -1,7 +1,17 @@
 package advanced;
 
 import java.util.*;
-
+//diferenta fata de homework: am adaugat mecanism de detectare a iepurelui in apropiere,
+//  si un mecanism de memorie partajata intre roboti pentru a stoca pozitia iepurelui cand este detectat
+//clasa care reprezinta un robot, ruleaza intr-un thread separat, 
+// se misca prin maze pentru a prinde iepurele, 
+// folosind atat detectia directa cat si informatiile partajate de ceilalti roboti
+//robotul incearca sa se miste catre iepure daca are informatii proaspete despre pozitia acestuia, 
+// altfel se misca "inteligent" explorand celulele nevizitate sau mai putin vizitate pentru a gasi iepurele
+//fiecare robot are o viteza care poate fi controlata din interfata, si poate fi pus pe pauza sau reluat
+//toate miscarile si detectiile sunt sincronizate pentru a evita probleme de concurenta,
+//  iar robotii actualizeaza GUI-ul dupa fiecare miscare pentru a reflecta noua pozitie
+//daca un robot prinde iepurele, jocul se termina si se afiseaza un mesaj corespunzator
 public class Robot implements Runnable {
 
     private final int id;

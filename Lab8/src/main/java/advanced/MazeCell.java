@@ -1,7 +1,7 @@
 package advanced;
 
 import java.io.Serializable;
-//changed
+//changed fata de homework: am eliminat serializable pt ca nu avem save/load maze state in aceasta versiune, doar generare si reset
 public class MazeCell implements Serializable {
     public int row, col;
     public boolean top = true;

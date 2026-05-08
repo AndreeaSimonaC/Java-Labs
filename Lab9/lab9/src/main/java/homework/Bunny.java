@@ -3,7 +3,7 @@ package homework;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-
+//clasa care reprezinta iepurele, se misca random prin maze, daca ajunge la iesire, castiga jocul
 public class Bunny implements Runnable {
 
     private final Maze maze;
@@ -15,15 +15,11 @@ public class Bunny implements Runnable {
     private volatile boolean paused = false;
 
     public Bunny(Maze maze, GameController controller) {
-
         this.maze = maze;
         this.controller = controller;
-
         MazeCell start = maze.getRandomFreeCell();
-
         row = start.row;
         col = start.col;
-
         start.enter("B");
     }
 
@@ -48,7 +44,6 @@ public class Bunny implements Runnable {
     private void moveRandom() {
         List<int[]> possible = new ArrayList<>();
         int[][] dirs = {{-1, 0}, {0, 1}, {1, 0}, {0, -1}};
-
         for (int[] d : dirs) {
             int nr = row + d[0];
             int nc = col + d[1];
@@ -63,7 +58,7 @@ public class Bunny implements Runnable {
 
         MazeCell current = maze.grid[row][col];
         MazeCell next = maze.grid[chosen[0]][chosen[1]];
-
+        //pentru a evita probleme de concurenta, sincronizam atat celula curenta cat si pe cea urmatoare
         synchronized (current) { current.leave();}
         synchronized (next) {
             next.enter("B");
@@ -72,6 +67,9 @@ public class Bunny implements Runnable {
             controller.refreshGUI();
         }
     }
+    //metoda sleep care tine cont de pauza jocului, 
+    // daca jocul e pus pe pauza, iepurele nu se misca, 
+    // dar thread-ul nu e blocat, ci doar asteapta intr-un loop pana se reia jocul
     private void sleep() {
         while (paused && !controller.isGameOver()) { try { Thread.sleep(100); } catch (InterruptedException ignored) { } }
         try { Thread.sleep(speed);  } catch (InterruptedException ignored) { }

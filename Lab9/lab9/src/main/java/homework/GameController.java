@@ -4,7 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.SwingUtilities;
-
+//clasa care controleaza logica jocului, 
+// tine evidenta starii maze-ului, 
+// pozitia iepurelui si a robotilor, 
+// verifica conditiile de victorie/infrangere, 
+// gestioneaza concurenta intre thread-uri
 public class GameController {
 
     private final Maze maze;
@@ -41,7 +45,8 @@ public class GameController {
     public boolean isGameOver() { return gameOver; }
 
     public synchronized void printState() { TextRenderer.printMaze(maze); }
-
+    //metoda care porneste jocul, 
+    // porneste thread-urile pentru iepure, roboti, manager si command listener
     public void startGame() {
         new Thread(bunny).start();
         for (Robot r : robots) { new Thread(r).start(); }

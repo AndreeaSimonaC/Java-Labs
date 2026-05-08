@@ -1,7 +1,7 @@
 package advanced;
 
 import javax.swing.*;
-
+//la fel
 public class ControlPanel extends JPanel {
 
     public ControlPanel(GameController controller) {

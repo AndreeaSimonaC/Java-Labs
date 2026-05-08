@@ -72,7 +72,7 @@ public abstract sealed class Location permits Airport, City, GasStation {
 
     /**
      * Overriding the equals method: compares 2 location names
-     * @param o   the reference object with which to compare.
+     * @param o the reference object with which to compare.
      * @return true if names are equal, otherwise false
      */
     @Override

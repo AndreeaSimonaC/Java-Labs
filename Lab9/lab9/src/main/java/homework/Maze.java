@@ -2,6 +2,7 @@ package homework;
 
 import java.io.Serializable;
 import java.util.Random;
+//clasa pentru reprezentarea maze-ului, contine grid de MazeCell, dimensiuni maze-ului, pozitia iesirii
 
 public class Maze implements Serializable {
 

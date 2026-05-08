@@ -1,6 +1,6 @@
 package advanced;
-;
-
+//clasa care ruleaza intr-un thread separat pentru a monitoriza starea jocului, 
+// afiseaza starea maze-ului la intervale regulate, si opreste jocul daca se depaseste un anumit timp
 public class ManagerThread implements Runnable {
 
     private final GameController controller;

@@ -2,7 +2,8 @@ package advanced;
 
 import java.util.List;
 import java.util.Scanner;
-
+//diferenta fata de homework: 
+// am eliminat serializable pt ca nu avem save/load maze state in aceasta versiune, doar generare si reset
 public class CommandListener implements Runnable {
 
     private final Bunny bunny;

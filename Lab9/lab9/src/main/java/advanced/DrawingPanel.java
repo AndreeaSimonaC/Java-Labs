@@ -5,7 +5,7 @@ import java.awt.*;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-
+//fata de homework: am eliminat functionalitatea de editare manuala a peretilor, export ca img, si bsf validation,
 public class DrawingPanel extends JPanel {
         private final GameController controller;
         private final Maze maze;

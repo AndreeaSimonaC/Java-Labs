@@ -2,7 +2,8 @@ package homework;
 
 import java.util.List;
 import java.util.Scanner;
-
+//clasa care asculta comenzile de la tastatura 
+// pentru a controla viteza si pauza/resume atat pentru iepure cat si pentru roboti
 public class CommandListener implements Runnable {
 
     private final Bunny bunny;

@@ -14,7 +14,8 @@ public class ConfigPanel extends JPanel {
 
         JButton draw = new JButton("Init Grid");
         add(draw);
-        //added
+        //added pt a init grid cu dimensiunile date de user,
+        //apelam metoda createMaze din DrawingPanel cu valorile parse-uite din textfield-uri
         draw.addActionListener(e -> frame.getCanvas().createMaze(Integer.parseInt(rows.getText()), Integer.parseInt(cols.getText())));
     }
 }

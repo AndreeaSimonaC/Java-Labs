@@ -1,5 +1,7 @@
 package advanced;
-
+//clasa pentru memorie partajata intre roboti, 
+// pentru a stoca pozitia iepurelui cand este detectat de vreun robot, 
+// si pentru a oferi informatii proaspete despre pozitia iepurelui catre ceilalti roboti
 public class SharedMemory {
 
     private int bunnyRow = -1;

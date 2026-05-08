@@ -1,5 +1,6 @@
 package homework;
-
+//clasa pentru a afisa starea maze-ului in consola, 
+//pentru a afisa starea maze-ului in manager thread la intervale regulate
 public class TextRenderer {
 
     public static synchronized void printMaze(Maze maze) {

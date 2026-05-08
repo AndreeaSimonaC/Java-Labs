@@ -1,8 +1,8 @@
 package homework;
-//serializable: needed for save and load maze.ser file
+
 import java.io.Serializable;
-// Maze represents the entire maze structure, 
-// which consists of a grid of MazeCell objects.
+//clasa pt reprezentarea maze-ului, contine grid de MazeCell, dimensiuni maze-ului
+//serializable pt save/load maze state
 public class Maze implements Serializable {
     public int rows, cols;
     public MazeCell[][] grid;

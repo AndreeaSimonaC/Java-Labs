@@ -3,6 +3,10 @@ package homework;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+//clasa care reprezinta un robot in joc, ruleaza intr-un thread separat,
+// are o pozitie curenta in maze, poate detecta iepurele daca e in apropiere,
+// se misca inteligent spre celule neexplorate sau celule explorate daca nu are optiuni,
+// si incearca sa prinda iepurele pentru a castiga jocul
 
 public class Robot implements Runnable {
 

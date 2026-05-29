@@ -1,125 +1,126 @@
 package server;
 
-import java.io.*;
-import java.net.*;
-import java.util.*;
-import java.util.concurrent.*;
+import java.io.IOException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
+//clasa principala a serverului
 public class GameServer {
-
-    // portul serverului
-    private static final int PORT = 1234;
-
-    // socketul principal al serverului
+    //portul pe care ruleaza serverul
+    private static final int PORT = 8100;
+    //socketul serverului
     private ServerSocket serverSocket;
-
-    // thread pool pentru gestionarea clientilor
+    //thread pool pentru gestionarea clientilor
     private ExecutorService threadPool;
-
-    // lista tuturor clientilor conectati
-    private static List<ClientThread> clients =
-            Collections.synchronizedList(
-                    new ArrayList<>());
-
-    // obiectul jocului quiz
-    private QuizGame quizGame;
-
-    // constructor
-    public GameServer() {
-
-        // incarca intrebarile din fisier
-        quizGame = new QuizGame("questions.txt");
+    //variabila care controleaza rularea serverului
+    private boolean running;
+    //obiectul care gestioneaza logica jocului
+    private QuizGame game;
+    //multimea clientilor conectati
+    private Set<ClientThread> clients;
+    //constructor
+    public GameServer() throws IOException {
+        //crearea serverului pe portul specificat
+        serverSocket = new ServerSocket(PORT);
+        //crearea unui thread pool cu maxim 20 threaduri
+        threadPool = Executors.newFixedThreadPool(20);
+        //serverul porneste in stare activa
+        running = true;
+        //initializarea jocului
+        game = new QuizGame();
+        //initializarea colectiei de clienti
+        clients = ConcurrentHashMap.newKeySet();
     }
-
-    // porneste serverul
+    //metoda principala care porneste serverul
     public void start() {
-
-        try {
-
-            // creeaza server socket
-            serverSocket = new ServerSocket(PORT);
-
-            // creeaza thread pool cu maxim 20 threaduri
-            threadPool =
-                    Executors.newFixedThreadPool(20);
-
-            System.out.println(
-                    "Server started on port " + PORT);
-
-            // serverul asculta permanent conexiuni
-            while (true) {
-
-                // accepta client nou
-                Socket socket =
-                        serverSocket.accept();
-
-                // creeaza thread pentru client
-                ClientThread client =
-                        new ClientThread(
-                                socket,
-                                this,
-                                quizGame);
-
-                // adauga clientul in lista
+        //mesaj afisat la pornirea serverului
+        System.out.println("Server started on port " + PORT);
+        //serverul accepta conexiuni cat timp ruleaza
+        while (running) {
+            try {
+                //asteapta conectarea unui client
+                Socket socket = serverSocket.accept();
+                //creeaza un thread pentru client
+                ClientThread client = new ClientThread(socket, this);
+                //adauga clientul in lista
                 clients.add(client);
-
-                // executa threadul in pool
+                //executa threadul in thread pool
                 threadPool.execute(client);
+            } catch (IOException e) {
+                //iese din bucla daca serverul este oprit
+                if (!running) { break; }
+                //mesaj pentru eroare la conectare
+                System.out.println("Error accepting client.");
             }
-
-        } catch (IOException e) {
-
-            // mesaj la oprirea serverului
-            System.out.println("Server stopped.");
+        }
+        //inchiderea serverului
+        shutdown();
+    }
+    //trimite un mesaj tuturor clientilor conectati
+    public void broadcast(String message) {
+        //parcurge toti clientii
+        for (ClientThread client : clients) {
+            //trimite mesajul fiecarui client
+            client.sendMessage(message);
         }
     }
-
-    // opreste serverul
+    //elimina un client deconectat
+    public void removeClient(ClientThread client) {
+        clients.remove(client);
+    }
+    //returneaza obiectul jocului
+    public QuizGame getGame() {
+        return game;
+    }
+    //opreste serverul
     public void stop() {
-
+        //schimba starea serverului
+        running = false;
+        //trimite mesaj tuturor clientilor
+        broadcast("Server stopped.");
         try {
-
-            // trimite mesaj tuturor clientilor
-            for (ClientThread c : clients) {
-
-                c.sendMessage("Server stopped");
-            }
-
-            // inchide thread poolul
-            threadPool.shutdown();
-
-            // inchide server socketul
+            //inchide server socketul
             serverSocket.close();
-
         } catch (IOException e) {
+            //afiseaza eroarea
             e.printStackTrace();
         }
     }
-
-    // trimite mesaj tuturor clientilor
-    public void broadcast(String message) {
-
-        synchronized (clients) {
-
-            for (ClientThread client : clients) {
-
-                client.sendMessage(message);
+    //inchide thread pool-ul
+    private void shutdown() {
+        //opreste acceptarea de taskuri noi
+        threadPool.shutdown();
+        try {
+            //asteapta terminarea threadurilor
+            if (!threadPool.awaitTermination( 5, TimeUnit.SECONDS)) {
+                //forteaza inchiderea threadurilor
+                threadPool.shutdownNow();
             }
+
+        } catch (InterruptedException e) {
+            //forteaza inchiderea daca apare eroare
+            threadPool.shutdownNow();
         }
+        //mesaj afisat la inchiderea serverului
+        System.out.println("Server shutdown complete.");
     }
-
-    // elimina un client din lista
-    public static void removeClient(
-            ClientThread client) {
-
-        clients.remove(client);
-    }
-
-    // metoda principala
+    //metoda principala
     public static void main(String[] args) {
-
-        GameServer server = new GameServer();
-
-        server.start();
+        try {
+            //creeaza serverul
+            GameServer server = new GameServer();
+            //porneste serverul
+            server.start();
+        } catch (IOException e) {
+            //mesaj daca serverul nu poate fi pornit
+            System.out.println("Could not start server.");
+            //afisarea erorii
+            e.printStackTrace();
+        }
     }
 }

@@ -1,0 +1,6 @@
+javac .\src\server\*.java .\src\client\*.java
+
+java -cp .\src server.GameServer
+
+java -cp .\src client.GameClient
+java -cp .\src client.GameClient

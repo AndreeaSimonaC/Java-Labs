@@ -1,160 +1,146 @@
 package server;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.PrintWriter;
+import java.net.Socket;
 
-import java.io.*;
-import java.net.*;
-import java.util.List;
-
+//clasa care gestioneaza comunicarea cu un client
 public class ClientThread implements Runnable {
-
-    // socketul clientului conectat
+    //socketul asociat clientului
     private Socket socket;
-
-    // referinta catre server
+    //referinta catre server
     private GameServer server;
-
-    // jocul quiz
-    private QuizGame quizGame;
-
-    // stream pentru citirea mesajelor
+    //flux pentru citirea mesajelor de la client
     private BufferedReader in;
-
-    // stream pentru trimiterea mesajelor
+    //flux pentru trimiterea mesajelor catre client
     private PrintWriter out;
-
-    // obiectul playerului curent
-    private Player player;
-
-    // constructor
-    public ClientThread(Socket socket,
-                        GameServer server,
-                        QuizGame quizGame) {
-
+    //numele jucatorului
+    private String playerName;
+    //constructor
+    public ClientThread(Socket socket, GameServer server) {
+        //initializarea socketului
         this.socket = socket;
+        //initializarea serverului
         this.server = server;
-        this.quizGame = quizGame;
-
         try {
+            //initializarea fluxului de intrare
+            in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
 
-            // initializare input/output
-            in = new BufferedReader(
-                    new InputStreamReader(
-                            socket.getInputStream()));
-
-            out = new PrintWriter(
-                    socket.getOutputStream(), true);
-
+            //initializarea fluxului de iesire
+            out = new PrintWriter(socket.getOutputStream(), true
+            );
         } catch (IOException e) {
-            e.printStackTrace();
+            //mesaj afisat daca apar probleme la fluxuri
+            System.out.println("Error creating client streams.");
         }
     }
-
-    // trimite mesaj clientului
-    public void sendMessage(String msg) {
-        out.println(msg);
-    }
-
+    //@Override indica suprascrierea metodei run
     @Override
     public void run() {
-
         try {
-
-            // cere numele jucatorului
-            out.println("Enter your name:");
-
-            String playerName = in.readLine();
-
-            // creeaza playerul
-            player = new Player(playerName);
-
-            out.println("Welcome " + playerName);
-
-            // lista intrebarilor
-            List<Question> questions =
-                    quizGame.getQuestions();
-
-            // parcurge toate intrebarile
-            for (Question q : questions) {
-
-                // trimite intrebarea
-                out.println("QUESTION:" +
-                        q.getQuestionText());
-
-                // incepe cronometrarea
-                long startTime =
-                        System.currentTimeMillis();
-
-                // timp limita 10 secunde
-                socket.setSoTimeout(10000);
-
-                String answer;
-
-                try {
-
-                    // citeste raspunsul
-                    answer = in.readLine();
-
-                } catch (SocketTimeoutException e) {
-
-                    // mesaj daca timpul expira
-                    out.println("Time expired!");
-
-                    continue;
+            //mesaj trimis clientului la conectare
+            out.println("Connected to quiz server.");
+            //variabila pentru cererile primite
+            String request;
+            //citirea continua a comenzilor primite
+            while ((request = in.readLine()) != null) {
+                //afisarea comenzii in consola serverului
+                System.out.println("Received: " + request);
+                //verificare pentru oprirea serverului
+                if (request.equalsIgnoreCase("stop")) {
+                    //mesaj trimis clientului
+                    out.println("Server stopped");
+                    //oprirea serverului
+                    server.stop();
+                    //iesire din bucla
+                    break;
                 }
-
-                // opreste cronometrarea
-                long endTime =
-                        System.currentTimeMillis();
-
-                // calculeaza timpul raspunsului
-                long responseTime =
-                        endTime - startTime;
-
-                // salveaza timpul total
-                player.addResponseTime(responseTime);
-
-                // verifica raspunsul
-                if (q.isCorrect(answer)) {
-
-                    player.addPoint();
-
-                    out.println("Correct!");
-
-                } else {
-
-                    out.println("Wrong!");
-                }
-
-                // afiseaza scorul curent
-                out.println("Current score: "
-                        + player.getScore());
+                //apelarea metodei care interpreteaza comenzile
+                handleCommand(request);
             }
-
-            // finalul jocului
-            out.println("GAME OVER");
-
-            out.println("Final score: "
-                    + player.getScore());
-
-            out.println("Total response time: "
-                    + player.getTotalResponseTime());
-
-            // opreste serverul daca numele este stop
-            if ("stop".equalsIgnoreCase(
-                    player.getName())) {
-
-                server.stop();
-            }
-
-            // inchide conexiunea
-            socket.close();
-
-            // elimina clientul din lista
-            GameServer.removeClient(this);
 
         } catch (IOException e) {
-
-            // mesaj daca clientul se deconecteaza
+            //mesaj afisat daca clientul se deconecteaza
             System.out.println("Client disconnected.");
+
+        } finally {
+            //eliminarea clientului din lista serverului
+            server.removeClient(this);
+
+            try {
+                //inchiderea conexiunii
+                socket.close();
+            } catch (IOException e) { e.printStackTrace(); }
         }
+    }
+    //metoda care interpreteaza comenzile clientului
+    private void handleCommand(String request) {
+        //imparte comanda in doua parti
+        String[] parts = request.split(" ", 2);
+        //prima parte reprezinta comanda
+        String command = parts[0];
+
+        //selectarea comenzii
+        switch (command.toUpperCase()) {
+            //comanda pentru conectarea unui jucator
+            case "JOIN":
+                //verificare daca exista nume
+                if (parts.length < 2) { out.println("Usage: JOIN <name>"); return; }
+                //salvarea numelui jucatorului
+                playerName = parts[1];
+                //adaugarea jucatorului in joc
+                server.getGame().addPlayer(playerName);
+                //trimiterea mesajului catre toti clientii
+                server.broadcast(playerName + " joined the game.");
+                break;
+            //comanda pentru pornirea jocului
+            case "START":
+                //thread separat pentru rularea jocului
+                new Thread(() -> {
+                    //cat timp mai exista intrebari
+                    while (server.getGame().hasMoreQuestions()) {
+                        //obtine urmatoarea intrebare
+                        String question = server.getGame().getNextQuestion();
+                        //trimite intrebarea tuturor clientilor
+                        server.broadcast(question);
+                        try {
+                            //asteapta 5 secunde
+                            Thread.sleep(5000);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                        //trimite clasamentul curent
+                        server.broadcast(server.getGame().getScoreboard()
+                        );
+                    }
+                    //trimite rezultatele finale
+                    server.broadcast(server.getGame().getFinalResults());
+                }).start();
+                break;
+            //comanda pentru trimiterea unui raspuns
+            case "ANSWER":
+                //verifica daca jucatorul s-a conectat
+                if (playerName == null) { out.println("You must JOIN first."); return; }
+                //verifica daca exista raspuns
+                if (parts.length < 2) { out.println("Usage: ANSWER <option>"); return; }
+                //salvarea raspunsului
+                String answer = parts[1];
+                //verificarea raspunsului
+                String result = server.getGame().submitAnswer(playerName, answer);
+                //trimiterea rezultatului catre client
+                out.println(result);
+                break;
+            //comanda pentru afisarea scorurilor
+            case "SCORES": out.println(server.getGame().getScoreboard()); break;
+            //comanda pentru afisarea castigatorului
+            case "WINNER": out.println(server.getGame().getWinner()); break;
+            //caz implicit pentru comenzi necunoscute
+            default: out.println("Server received the request: " + request);
+        }
+    }
+    //metoda pentru trimiterea mesajelor catre client
+    public void sendMessage(String message) {
+        out.println(message);
     }
 }

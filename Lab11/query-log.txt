@@ -1,0 +1,1 @@
+[2026-05-21T17:08:40.796540300] QUERY: SELECT p FROM Player p WHERE p.score > 5 | Execution time: 313 ms

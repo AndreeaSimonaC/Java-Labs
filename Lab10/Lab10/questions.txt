@@ -1,11 +1,20 @@
 QUESTION|What is Dexter Morgan's job in Dexter?
-OPTIONS|Police Detective;Forensic Blood Spatter Analyst;Lawyer;Doctor
-ANSWER|Forensic Blood Spatter Analyst
+OPTION|A|Police Detective
+OPTION|B|Forensic Blood Spatter Analyst
+OPTION|C|Lawyer
+OPTION|D|Doctor
+ANSWER|B
 
 QUESTION|Who sits on the Iron Throne at the end of Game of Thrones?
-OPTIONS|Jon Snow;Daenerys Targaryen;Bran Stark;Tyrion Lannister
-ANSWER|Bran Stark
+OPTION|A|Jon Snow
+OPTION|B|Daenerys Targaryen
+OPTION|C|Bran Stark
+OPTION|D|Tyrion Lannister
+ANSWER|C
 
 QUESTION|What town do the main characters live in on South Park?
-OPTIONS|Springfield;Quahog;South Park;Sunnydale
-ANSWER|South Park
+OPTION|A|Springfield
+OPTION|B|Quahog
+OPTION|C|South Park
+OPTION|D|Sunnydale
+ANSWER|C

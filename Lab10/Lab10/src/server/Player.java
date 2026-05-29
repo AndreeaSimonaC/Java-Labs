@@ -1,6 +1,7 @@
 package server;
 
 public class Player {
+
     private String name;
     private int score;
     private long totalResponseTime;
@@ -11,23 +12,16 @@ public class Player {
         this.totalResponseTime = 0;
     }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
 
-    public int getScore() {
-        return score;
-    }
+    public int getScore() {  return score; }
 
-    public long getTotalResponseTime() {
-        return totalResponseTime;
-    }
+    public long getTotalResponseTime() { return totalResponseTime; }
 
-    public void addPoint() {
-        score++;
-    }
+    public void addPoint() { score++; }
 
-    public void addResponseTime(long time) {
-        totalResponseTime += time;
-    }
+    public void addResponseTime(long time) { totalResponseTime += time; }
+
+    @Override
+    public String toString() { return name +  " | Score: " + score + " | Total Time: " + totalResponseTime + " ms"; }
 }

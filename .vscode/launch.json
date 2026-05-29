@@ -1,0 +1,110 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "main.Main"
+        },
+        {
+            "type": "java",
+            "name": "GameClient",
+            "request": "launch",
+            "mainClass": "client.GameClient"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "example.Homework.Main",
+            "projectName": "CityCables"
+        },
+        {
+            "type": "java",
+            "name": "Main(1)",
+            "request": "launch",
+            "mainClass": "org.example.Main",
+            "projectName": "Homework"
+        },
+        {
+            "type": "java",
+            "name": "Main(2)",
+            "request": "launch",
+            "mainClass": "Homework.Main",
+            "projectName": "Lab6"
+        },
+        {
+            "type": "java",
+            "name": "Main(3)",
+            "request": "launch",
+            "mainClass": "org.example.Compulsory.Main",
+            "projectName": "Lab6"
+        },
+        {
+            "type": "java",
+            "name": "Application",
+            "request": "launch",
+            "mainClass": "Homework.Application",
+            "projectName": "Lab7"
+        },
+        {
+            "type": "java",
+            "name": "RestClient",
+            "request": "launch",
+            "mainClass": "Homework.client.RestClient",
+            "projectName": "Lab7"
+        },
+        {
+            "type": "java",
+            "name": "MainFrame",
+            "request": "launch",
+            "mainClass": "advanced.MainFrame",
+            "projectName": "Lab8"
+        },
+        {
+            "type": "java",
+            "name": "MainFrame(1)",
+            "request": "launch",
+            "mainClass": "compulsory.MainFrame",
+            "projectName": "Lab8"
+        },
+        {
+            "type": "java",
+            "name": "MainFrame(2)",
+            "request": "launch",
+            "mainClass": "homework.MainFrame",
+            "projectName": "Lab8"
+        },
+        {
+            "type": "java",
+            "name": "Main(4)",
+            "request": "launch",
+            "mainClass": "advanced.Main",
+            "projectName": "lab9"
+        },
+        {
+            "type": "java",
+            "name": "Main(5)",
+            "request": "launch",
+            "mainClass": "compulsory.Main",
+            "projectName": "lab9"
+        },
+        {
+            "type": "java",
+            "name": "Main(6)",
+            "request": "launch",
+            "mainClass": "homework.Main",
+            "projectName": "lab9"
+        }
+    ]
+}
